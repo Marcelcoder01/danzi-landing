@@ -1015,7 +1015,7 @@
   }
 
   .hero-copy > *, .hero-visual .compact, .reveal-in {
-    animation: rise-in 580ms var(--ease-out) backwards;
+    animation: rise-in 720ms var(--ease-out) backwards;
   }
 
   .hero-copy > :nth-child(2) { animation-delay: 50ms; }
@@ -1023,8 +1023,8 @@
   .hero-copy > :nth-child(4), .hero-visual .compact { animation-delay: 150ms; }
 
   @keyframes rise-in {
-    from { opacity: 0.7; translate: 0 15px; }
-    to { opacity: 1; translate: none; }
+    from { opacity: 0; translate: 0 22px; scale: 0.985; }
+    to { opacity: 1; translate: none; scale: 1; }
   }
 
   .feature-icon.reveal-in {
@@ -1242,5 +1242,140 @@
     .faq-list details[open] > p {
       animation: none;
     }
+  }
+}
+
+/* ——— Atmosphere: soft gradient washes behind the page ——— */
+body {
+  background-image:
+    radial-gradient(48rem 32rem at 88% -8%, rgb(81 72 137 / 0.09), transparent 62%),
+    radial-gradient(56rem 38rem at -14% 44%, rgb(220 213 245 / 0.5), transparent 60%),
+    radial-gradient(42rem 30rem at 106% 90%, rgb(81 72 137 / 0.08), transparent 62%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: var(--color-lavender);
+  color: var(--color-ink);
+}
+
+/* ——— Section backdrops ——— */
+.hero {
+  background: radial-gradient(40rem 26rem at 76% 4%, rgb(220 213 245 / 0.55), transparent 66%);
+}
+
+.hero h1 span {
+  background: linear-gradient(94deg, #514989 15%, #8f7bd8 55%, #514989 95%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.features {
+  background: linear-gradient(180deg, #f4f0fa 0%, #ece4f6 52%, #f3effa 100%);
+}
+
+.product {
+  background:
+    radial-gradient(58rem 36rem at 10% -12%, rgb(124 107 212 / 0.34), transparent 62%),
+    radial-gradient(50rem 32rem at 94% 112%, rgb(220 213 245 / 0.16), transparent 60%),
+    var(--color-ink);
+}
+
+.audience {
+  background: linear-gradient(180deg, #fcfafff2 0%, #f4f0f9 100%);
+}
+
+.setup {
+  background: linear-gradient(180deg, #f5f2eb 0%, #efeaf4 100%);
+}
+
+.faq {
+  background: linear-gradient(180deg, rgb(250 248 244 / 0.4) 0%, rgb(244 240 249 / 0.7) 100%);
+}
+
+/* ——— Cards & panels ——— */
+.problem-list li {
+  box-shadow: 0 1px 2px rgb(26 26 46 / 0.04), 0 14px 34px -20px rgb(81 72 137 / 0.4);
+}
+
+.setup-list li {
+  box-shadow: 0 20px 44px -26px rgb(81 72 137 / 0.5);
+}
+
+.audience-grid article {
+  box-shadow: 0 18px 42px -28px rgb(26 26 46 / 0.38);
+}
+
+.students-teaser {
+  background: linear-gradient(118deg, var(--color-lavender) 0%, #cfc2ec 100%);
+  box-shadow: 0 18px 40px -26px rgb(81 72 137 / 0.45);
+}
+
+.faq-invite {
+  background: linear-gradient(155deg, #f7f4fc 0%, #ece4f6 100%);
+  box-shadow: 0 16px 36px -26px rgb(81 72 137 / 0.45);
+}
+
+.demo-panel {
+  background:
+    radial-gradient(32rem 20rem at 50% -35%, rgb(255 255 255 / 0.55), transparent 70%),
+    linear-gradient(135deg, #e6def5 0%, #d2c6ec 100%);
+  box-shadow: 0 2.2rem 4.5rem -2.2rem rgb(81 72 137 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.65);
+}
+
+.button-primary {
+  background: linear-gradient(135deg, #5d519e 0%, #463d7d 100%);
+  box-shadow: 0 12px 26px -12px rgb(81 72 137 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+
+.button-primary:hover:not(:active) {
+  background: linear-gradient(135deg, #6a5eb0 0%, #514989 100%);
+}
+
+.academy-preview {
+  box-shadow: 0 2rem 5rem -2rem rgb(26 26 46 / 0.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .problem-list li.reveal-in:nth-child(2),
+  .feature-list li.reveal-in:nth-child(2),
+  .audience-grid article.reveal-in:nth-child(2),
+  .setup-list li.reveal-in:nth-child(2),
+  .faq-list details.reveal-in:nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .problem-list li.reveal-in:nth-child(3),
+  .feature-list li.reveal-in:nth-child(3),
+  .audience-grid article.reveal-in:nth-child(3),
+  .setup-list li.reveal-in:nth-child(3),
+  .faq-list details.reveal-in:nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  .problem-list li.reveal-in:nth-child(4),
+  .feature-list li.reveal-in:nth-child(4),
+  .setup-list li.reveal-in:nth-child(4),
+  .faq-list details.reveal-in:nth-child(4) {
+    animation-delay: 240ms;
+  }
+
+  .feature-list li.reveal-in:nth-child(5),
+  .faq-list details.reveal-in:nth-child(5) {
+    animation-delay: 320ms;
+  }
+
+  .feature-list li.reveal-in:nth-child(6) {
+    animation-delay: 400ms;
+  }
+
+  .section-nav {
+    animation: nav-in 640ms var(--ease-out) 220ms backwards;
+  }
+
+  @keyframes nav-in {
+    from { opacity: 0; translate: 14px -50%; }
+    to { opacity: 1; translate: 0 -50%; }
   }
 }

@@ -45,11 +45,11 @@ import { APP_URL, CONTACT_EMAIL, DEMO_LABEL, DEMO_LINK, FEATURES, LEGAL_LINKS, N
     </section>
 
     <section id="dia-a-dia" class="problems section-space" aria-labelledby="problems-title" tabindex="-1">
-      <div class="content-width split-section" data-reveal>
-        <h2 id="problems-title" class="section-title">Tu academia no debería depender de mil herramientas.</h2>
+      <div class="content-width split-section">
+        <h2 id="problems-title" class="section-title" data-reveal>Tu academia no debería depender de mil herramientas.</h2>
         <ul class="problem-list">
           {PROBLEMS.map(({ icon, title, description }) => (
-            <li>
+            <li data-reveal>
               <span class="problem-icon" aria-hidden="true"><Icon name={icon} class="size-5" /></span>
               <h3>{title}</h3>
               <p>{description}</p>
@@ -62,9 +62,9 @@ import { APP_URL, CONTACT_EMAIL, DEMO_LABEL, DEMO_LINK, FEATURES, LEGAL_LINKS, N
     <section id="funcionalidades" class="features section-space" aria-labelledby="features-title" tabindex="-1">
       <div class="content-width">
         <h2 id="features-title" class="section-title section-heading" data-reveal>Todo lo que necesitas para gestionar tu academia.</h2>
-        <ul class="feature-list" role="list" data-reveal>
+        <ul class="feature-list" role="list">
           {FEATURES.map(({ icon, title, description }) => (
-            <li>
+            <li data-reveal>
               <span class="feature-icon" data-reveal><Icon name={icon} class="size-6" /></span>
               <h3>{title}</h3>
               <p>{description}</p>
@@ -170,9 +170,9 @@ import { APP_URL, CONTACT_EMAIL, DEMO_LABEL, DEMO_LINK, FEATURES, LEGAL_LINKS, N
             <a href={DEMO_LINK}>Solicitar una demo <Icon name="external" class="size-4" /></a>
           </div>
         </div>
-        <div class="faq-list" data-reveal>
+        <div class="faq-list">
           {QUESTIONS.map(({ question, answer }) => (
-            <details>
+            <details data-reveal>
               <summary>{question} <Icon name="chevron" class="size-5 shrink-0" /></summary>
               <p>{answer}</p>
             </details>
@@ -208,6 +208,16 @@ import { APP_URL, CONTACT_EMAIL, DEMO_LABEL, DEMO_LINK, FEATURES, LEGAL_LINKS, N
       </div>
     </div>
   </footer>
+
+  <style>
+    :global(html) {
+      scroll-snap-type: y proximity;
+    }
+
+    section[id] {
+      scroll-snap-align: start;
+    }
+  </style>
 </BaseLayout>
 
 <script>
