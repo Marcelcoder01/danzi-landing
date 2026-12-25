@@ -1,6 +1,9 @@
 ---
+import Icon from '../components/icon.astro';
 import BaseLayout from '../layouts/base-layout.astro';
 import { LEGAL_LINKS } from '../site';
+
+const legalLinks = LEGAL_LINKS.flatMap(({ url, label }) => url ? [{ href: url.href, label }] : []);
 ---
 
 <BaseLayout
@@ -8,152 +11,401 @@ import { LEGAL_LINKS } from '../site';
   description="Danzi conecta el mundo del baile. Descubre Danzi Academy para academias y profesores. Danzi Student está en desarrollo."
   themeColor="#1a1a2e"
 >
-  <a class="gateway-skip" href="#productos">Ir a los productos</a>
+  <a class="skip-link" href="#productos">Ir a los productos</a>
   <div class="gateway">
-    <div class="gateway-glow gateway-glow-one" aria-hidden="true"></div>
-    <div class="gateway-glow gateway-glow-two" aria-hidden="true"></div>
-    <div class="gateway-grain" aria-hidden="true"></div>
+    <header class="masthead frame">
+      <a class="wordmark" href="/" aria-label="Danzi, inicio">
+        <img src="/assets/danzi-logo.png" alt="" width="480" height="186" />
+      </a>
+      <a class="explore" href="#productos">Explorar productos <span aria-hidden="true">↓</span></a>
+    </header>
 
-    <main class="gateway-main">
-      <header class="gateway-brand">
-        <a href="/" aria-label="Danzi, inicio">
-          <img src="/assets/danzi-logo.png" alt="" width="480" height="186" />
-        </a>
-        <span class="brand-rule" aria-hidden="true"></span>
-        <p>Un universo para el baile</p>
-      </header>
+    <main>
+      <section class="intro" aria-labelledby="gateway-title">
+        <div class="portrait" aria-hidden="true">
+          <img
+            src="/assets/danzi-dance-1120.webp"
+            srcset="/assets/danzi-dance-640.webp 640w, /assets/danzi-dance-1120.webp 1120w"
+            sizes="(max-width: 40rem) 100vw, 65vw"
+            width="1120" height="840" alt="" fetchpriority="high"
+          />
+        </div>
+        <div class="intro-inner frame">
+          <p class="eyebrow"><span aria-hidden="true"></span> El ecosistema Danzi</p>
+          <h1 id="gateway-title">El baile<br /><span>nos mueve.</span></h1>
+          <p class="lead">
+            La tecnología nos conecta.
+            <strong>Un espacio para quienes enseñan, aprenden y viven el baile.</strong>
+          </p>
+        </div>
+        <label class="motion-control">
+          <input type="checkbox" class="sr-only" aria-label="Pausar la animación del fondo" />
+          <span class="motion-icon" aria-hidden="true"></span>
+        </label>
+      </section>
 
-      <div class="gateway-intro">
-        <p class="gateway-eyebrow"><span aria-hidden="true"></span> El movimiento nos conecta</p>
-        <h1>El baile nos mueve.<br /><em>La tecnología nos conecta.</em></h1>
-        <p class="gateway-lead">Un ecosistema diseñado para quienes enseñan, aprenden y viven el baile.</p>
-      </div>
-
-      <section id="productos" class="products" aria-label="Elige tu experiencia Danzi" tabindex="-1">
-        <a class="product-card academy-card" href="/academy">
-          <span class="academy-art" aria-hidden="true">
-            <img src="/assets/danzi-dance-640.webp" alt="" width="640" height="480" decoding="async" />
-          </span>
-          <span class="card-content">
-            <span class="card-topline"><span class="card-index">01 / Enseñar</span><span class="live-mark">Explorar</span></span>
-            <span class="card-bottom">
-              <span class="card-name">Danzi <strong>Academy</strong></span>
-              <span class="card-audience">Para academias y profesores de baile.</span>
-              <span class="card-description">Organiza tus alumnos, clases, asistencia y pagos desde un único lugar.</span>
-              <span class="card-action">Descubrir Danzi Academy <span class="action-arrow" aria-hidden="true">↗</span></span>
-            </span>
-          </span>
-        </a>
-
-        <article class="product-card student-card" aria-labelledby="student-name">
-          <span class="student-orbits" aria-hidden="true"><i></i><i></i><i></i></span>
-          <div class="card-content">
-            <div class="card-topline"><span class="card-index">02 / Vivir</span><span class="soon-mark">En desarrollo</span></div>
-            <div class="card-bottom">
-              <h2 id="student-name" class="card-name">Danzi <strong>Student</strong></h2>
-              <p class="card-audience">Para quienes viven el baile desde la pista.</p>
-              <p class="card-description">Tu experiencia como alumno, conectada en un solo lugar.</p>
-              <button class="student-disabled" type="button" disabled>Danzi Student (Pronto)</button>
+      <section id="productos" class="products frame" aria-labelledby="product-heading" tabindex="-1">
+        <h2 id="product-heading">Elige tu experiencia</h2>
+        <div class="product-grid">
+          <a class="product-card academy" href="/academy" aria-labelledby="academy-title academy-action">
+            <div class="preview" aria-hidden="true">
+              <img src="/assets/danzi-academy-mobile.webp" alt="" width="670" height="750" decoding="async" />
             </div>
-          </div>
-        </article>
+            <div class="product-copy">
+              <p class="product-audience">Academias y profesores</p>
+              <h3 id="academy-title">Danzi <strong>Academy</strong></h3>
+              <p class="description">Gestiona tus alumnos, clases, asistencia y pagos desde un único lugar.</p>
+              <span class="action" id="academy-action">Descubrir Danzi Academy <Icon name="external" /></span>
+            </div>
+          </a>
+          <article class="product-card student" aria-labelledby="student-title">
+            <div class="product-copy">
+              <p class="product-audience">Alumnos de baile</p>
+              <h3 id="student-title">Danzi <strong>Student</strong></h3>
+              <p class="description">Tu experiencia como alumno, conectada en un solo lugar.</p>
+              <button class="soon" type="button" disabled>Danzi Student (Pronto)</button>
+            </div>
+          </article>
+        </div>
       </section>
     </main>
 
-    <footer class="gateway-footer">
+    <footer class="gateway-footer frame">
       <span>Danzi · El baile nos conecta</span>
-      <nav aria-label="Enlaces legales">
-        {LEGAL_LINKS.map(({ url, label }) => url && <a href={url.href}>{label}</a>)}
-      </nav>
+      {legalLinks.length > 0 && (
+        <nav aria-label="Enlaces legales">
+          {legalLinks.map(({ href, label }) => <a href={href}>{label}</a>)}
+        </nav>
+      )}
     </footer>
   </div>
 </BaseLayout>
 
 <style>
-  :global(html) { background: #1a1a2e; }
-  :global(body) { margin: 0; }
-  :global(:focus-visible) { outline-color: #e5dcff; }
-  .gateway-skip { position: absolute; z-index: 20; top: -5rem; left: 1rem; padding: .7rem 1rem; border-radius: .5rem; background: white; color: #1a1a2e; }
-  .gateway-skip:focus { top: 1rem; }
-  .gateway { position: relative; isolation: isolate; display: flex; min-height: 100svh; flex-direction: column; overflow: clip; background: #1a1a2e; color: #f9f7ff; }
-  .gateway::before { position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 50% 38%, #30294c 0, #1a1a2e 59%); content: ''; }
-  .gateway-glow { position: absolute; z-index: -1; width: min(52vw, 45rem); aspect-ratio: 1; border-radius: 50%; pointer-events: none; }
-  .gateway-glow-one { top: -32%; left: -19%; background: radial-gradient(circle, #61558e42 0, transparent 70%); }
-  .gateway-glow-two { right: -17%; bottom: -34%; background: radial-gradient(circle, #7861a73d 0, transparent 70%); }
-  .gateway-grain { position: absolute; z-index: -1; inset: 0; opacity: .14; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"); pointer-events: none; }
-  .gateway-main { width: min(100% - 2.5rem, 74rem); margin: auto; padding-block: clamp(2rem, 5vh, 4rem); }
-  .gateway-brand { display: flex; align-items: center; gap: 1.1rem; }
-  .gateway-brand a { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; }
-  .gateway-brand img { display: block; width: clamp(6.6rem, 11vw, 9.2rem); height: auto; }
-  .brand-rule { width: 1px; height: 2rem; background: #a89dbe78; }
-  .gateway-brand p { color: #d6cde8; font-size: .73rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
-  .gateway-intro { max-width: 60rem; margin-block: clamp(3.2rem, 8vh, 6.5rem) clamp(2.5rem, 6vh, 4.5rem); }
-  .gateway-eyebrow { display: flex; align-items: center; gap: .75rem; color: #d4c2ff; font-size: .72rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
-  .gateway-eyebrow span { width: 1.6rem; height: 1px; background: currentColor; }
-  h1 { margin-top: 1.35rem; font-size: clamp(3rem, 7.2vw, 7.25rem); font-weight: 800; line-height: 1.02; letter-spacing: -.075em; text-wrap: balance; }
-  h1 em {
-    display: inline-block;
-    font-style: normal;
-    background: linear-gradient(100deg, #ffffff 0%, #cfc2f2 45%, #a68ee8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  :global(html) { background: var(--color-ink); }
+
+  .gateway {
+    --edge: clamp(1.25rem, 5vw, 5rem);
+    --muted: #cac4d7;
+    --rule: #ffffff28;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    background: var(--color-ink);
+    color: #faf8fc;
   }
-  .gateway-lead { max-width: 43rem; margin-top: 1.5rem; color: #dbd3e6; font-size: clamp(1rem, 1.65vw, 1.25rem); line-height: 1.65; }
-  .products { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .product-card { position: relative; isolation: isolate; display: block; min-height: clamp(19rem, 29vw, 23rem); overflow: hidden; border: 1px solid #ffffff39; border-radius: 1.4rem; color: inherit; text-decoration: none; }
-  .academy-card { background: #332843; }
-  .academy-art { position: absolute; z-index: -2; inset: 0; overflow: hidden; }
-  .academy-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
-  .academy-card::after { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #1c1826e8 0%, #21192cbd 43%, #21192c30 100%), linear-gradient(0deg, #171524b8, transparent 60%); content: ''; pointer-events: none; }
-  .student-card { background: radial-gradient(circle at 75% 22%, #6f5c9840, transparent 42%), linear-gradient(145deg, #332c4b, #29243b 55%, #1e1b31); }
-  .student-orbits { position: absolute; z-index: -1; top: 10%; right: -4%; display: grid; width: 50%; aspect-ratio: 1; place-items: center; pointer-events: none; }
-  .student-orbits i { position: absolute; width: 95%; aspect-ratio: 1; border: 1px solid #d5b9ff75; border-radius: 50%; transform: rotateX(62deg) rotate(-30deg); }
-  .student-orbits i:nth-child(2) { width: 66%; border-color: #d5b9ff99; transform: rotateX(52deg) rotate(33deg); }
-  .student-orbits i:nth-child(3) { width: 25%; background: #d5b9ff6b; border: 0; box-shadow: 0 0 2.2rem #a785f891; }
-  .card-content { display: flex; height: 100%; flex-direction: column; justify-content: space-between; gap: 2rem; padding: clamp(1.25rem, 3vw, 2.15rem); }
-  .card-topline { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .card-index { color: #f3edff; font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
-  .live-mark, .soon-mark { display: inline-flex; min-height: 2rem; align-items: center; border: 1px solid #e6ddff8a; border-radius: 999px; padding: .25rem .75rem; color: #f4edff; font-size: .72rem; font-weight: 800; letter-spacing: .05em; }
-  .soon-mark { border-color: #bfb0d75e; color: #e0d3f0; }
-  .card-bottom { display: grid; justify-items: start; gap: .48rem; }
-  .card-name { font-size: clamp(1.9rem, 3.2vw, 2.85rem); font-weight: 500; line-height: 1.12; letter-spacing: -.055em; }
-  .card-name strong { font-weight: 800; }
-  .card-audience { color: #f0eafa; font-size: .93rem; font-weight: 700; }
-  .card-description { max-width: 31rem; color: #e4dbe9; font-size: .9rem; line-height: 1.55; }
-  .card-action, .student-disabled { display: inline-flex; min-height: 48px; align-items: center; gap: 1.3rem; margin-top: .75rem; border-radius: 999px; padding: .55rem 1rem; font-size: .86rem; font-weight: 800; }
-  .card-action { justify-content: space-between; background: #e9dcff; color: #231935; }
-  .action-arrow { font-size: 1.3rem; line-height: 1; }
-  .student-disabled { border: 1px solid #d6cae070; background: #ffffff12; color: #f6f0ff; cursor: not-allowed; }
-  .gateway-footer { display: flex; width: min(100% - 2.5rem, 74rem); justify-content: space-between; gap: 1rem; margin-inline: auto; padding-block: 0 1.5rem; color: #d6cde1; font-size: .75rem; }
-  .gateway-footer nav { display: flex; gap: 1.3rem; }
-  .gateway-footer a { color: inherit; text-underline-offset: .2em; }
-  @media (max-width: 45rem) {
-    .gateway-main { padding-block: 2rem 3rem; }
-    .gateway-brand { gap: .8rem; }
-    .gateway-brand p { max-width: 10rem; font-size: .63rem; }
-    .gateway-intro { margin-block: 3.4rem 2.8rem; }
-    h1 { font-size: clamp(2.65rem, 9.5vw, 4rem); }
-    .products { grid-template-columns: 1fr; }
-    .product-card { min-height: 20rem; }
-    .academy-art img { object-position: center 32%; }
-    .gateway-footer { flex-wrap: wrap; }
+
+  .frame {
+    width: min(calc(100% - 2 * var(--edge)), 76rem);
+    margin-inline: auto;
   }
-  @media (max-width: 22rem) { .gateway-main, .gateway-footer { width: min(100% - 2rem, 74rem); } .card-content { padding: 1.1rem; } }
+
+  .masthead, .gateway-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .masthead {
+    min-height: 4.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .wordmark, .explore, .gateway-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .wordmark img { width: clamp(6rem, 9.5vw, 7.3rem); height: auto; }
+  .explore { gap: .75rem; color: #eee8f8; font-size: .82rem; font-weight: 600; }
+  .explore span { color: #c9b0f2; font-size: 1.15rem; }
+  .explore:hover, .gateway-footer a:hover { text-decoration: underline; text-underline-offset: .3em; }
+
+  .intro {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .intro::after {
+    position: absolute;
+    z-index: -1;
+    inset: -10% -8%;
+    background:
+      radial-gradient(ellipse 32% 42% at 23% 70%, #9d68cd46, transparent),
+      radial-gradient(ellipse 24% 58% at 53% 34%, #cab0ed30, transparent);
+    pointer-events: none;
+    content: '';
+  }
+
+  .motion-control { display: none; }
+
+  .portrait {
+    position: absolute;
+    z-index: -2;
+    inset: 0 0 0 auto;
+    width: min(66%, calc(50% + 15rem));
+    background: #66507e;
+    mask-image: linear-gradient(90deg, transparent, #000 32%), linear-gradient(0deg, transparent, #000 24%);
+    mask-composite: intersect;
+  }
+
+  .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: saturate(.62);
+  }
+
+  .portrait::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #1a1a2e90, transparent 70%), linear-gradient(0deg, #251e3d60, #41305b25);
+    content: '';
+  }
+
+  .intro-inner { padding-block: clamp(2.6rem, 4.4vw, 4.25rem) clamp(2.7rem, 4.6vw, 4.8rem); }
+  .eyebrow, .product-audience {
+    font-size: .69rem;
+    font-weight: 750;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow { display: flex; align-items: center; gap: .7rem; color: #d7c6f7; }
+  .eyebrow span { width: 1.8rem; height: 1px; background: currentColor; }
+
+  h1 {
+    margin-block: 1.25rem;
+    font-size: clamp(4.6rem, 7.7vw, 7.6rem);
+    font-weight: 670;
+    line-height: .96;
+    letter-spacing: -.055em;
+  }
+
+  h1 span { color: #d5bdf5; }
+
+  @supports (background-clip: text) {
+    @media (forced-colors: none) {
+      h1 span {
+        background: linear-gradient(105deg, #f1e7ff, #d5bdf5 58%, #b79ae7);
+        background-clip: text;
+        color: transparent;
+      }
+    }
+  }
+
+  .lead {
+    max-width: min(29rem, 45%);
+    color: #eee3fc;
+    font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .lead strong {
+    display: block;
+    margin-top: .35rem;
+    color: #faf8fc;
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    font-weight: 650;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .products { padding-block: 1rem clamp(2.2rem, 4vw, 3.75rem); }
+  .products h2 {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    margin-bottom: 1.15rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -.025em;
+  }
+
+  .products h2::after { flex: 1; height: 1px; background: var(--rule); content: ''; }
+  .product-grid { display: grid; grid-template-columns: minmax(0, 1.53fr) minmax(0, 1fr); gap: 1rem; }
+
+  .product-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    padding: clamp(1.4rem, 2.45vw, 2.35rem);
+  }
+
+  .academy {
+    display: flex;
+    background: linear-gradient(115deg, #efe8fd, #dfd2f3 51%, #b29acb);
+    color: #261e38;
+  }
+
+  .academy:focus-visible { outline: 3px solid #e8d2ff; outline-offset: 4px; }
+
+  .preview {
+    position: absolute;
+    z-index: -1;
+    top: 24%;
+    left: 67%;
+    width: 46%;
+    padding: .36rem;
+    overflow: hidden;
+    transform: rotate(-7deg);
+    transform-origin: top left;
+    border: 1px solid #ffffffcf;
+    border-radius: .82rem;
+    background: #f7f2ffbd;
+    box-shadow: -.45rem .8rem 2rem #49356033;
+  }
+
+  .preview img { width: 100%; height: auto; border-radius: .5rem; }
+
+  .product-copy {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .academy .product-copy { width: 65%; }
+  .product-audience { color: #58456b; font-size: .62rem; }
+  h3 { margin-top: .9rem; font-size: clamp(1.8rem, 2.75vw, 2.8rem); font-weight: 400; line-height: 1.12; letter-spacing: -.045em; }
+  h3 strong { font-weight: 750; }
+  .description { max-width: 32ch; margin-block: .6rem 1.4rem; color: #494053; font-size: .89rem; line-height: 1.55; }
+
+  .action, .soon {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    margin-top: auto;
+    font-size: .8rem;
+    font-weight: 700;
+  }
+
+  .action { gap: .8rem; padding: .65rem 1.1rem; border-radius: 2rem; background: #292039; color: white; }
+  .action :global(svg) { flex-shrink: 0; width: 1rem; height: 1rem; }
+
+  .student {
+    border: 1px solid #51445d;
+    background: linear-gradient(115deg, #332c43, #30283e 60%, #41324b);
+  }
+
+  .student::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: repeating-radial-gradient(ellipse at 108% -90%, transparent 0 16px, #d9befb26 17px, transparent 18px 26px);
+    mask-image: linear-gradient(60deg, transparent 40%, black);
+    content: '';
+  }
+
+  .student .product-audience { color: #cebadf; }
+  .student .description { color: #dbd3e2; }
+  .soon { gap: .55rem; padding: 0; background: transparent; color: #d7c9e5; }
+  .soon::before { width: .43rem; height: .43rem; border: 1px solid currentColor; border-radius: 50%; content: ''; }
+
+  .gateway-footer {
+    flex-wrap: wrap;
+    min-height: 3.75rem;
+    margin-top: auto;
+    border-top: 1px solid var(--rule);
+    padding-block: .5rem;
+    color: var(--muted);
+    font-size: .75rem;
+  }
+
+  .gateway-footer nav { display: flex; gap: 1rem; }
+
+  @media (max-width: 52rem) {
+    .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .preview { display: none; }
+    .academy .product-copy { width: 100%; }
+  }
+
+  @media (max-width: 40rem) {
+    .masthead { min-height: 3.9rem; }
+    .portrait { width: 100%; height: clamp(15rem, 58vw, 20rem); mask-image: linear-gradient(0deg, transparent, black 44%); }
+    .portrait img { object-position: center 18%; }
+    .portrait::after { background: linear-gradient(90deg, #1a1a2ee8, #1a1a2e9c 35%, transparent 75%); }
+    .intro-inner { padding-block: clamp(4.6rem, 17vw, 7rem) 1.85rem; }
+    h1 { margin-block: .9rem; font-size: clamp(3rem, 14.5vw, 5rem); }
+    .lead { max-width: 33ch; }
+    .products { padding-top: .5rem; }
+    .product-grid { grid-template-columns: 1fr; }
+    .product-card { padding: 1.45rem; }
+    .academy .product-copy { width: 72%; }
+    .preview { display: block; left: 79%; width: 43%; top: 30%; }
+  }
+
+  @media (max-width: 30rem) {
+    .preview { display: none; }
+    .academy .product-copy { width: 100%; }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    .gateway-glow-one { animation: ambient-enter 1.1s ease-out both; }
-    .gateway-glow-two { animation: ambient-enter 1.4s ease-out both; }
-    .gateway-brand { animation: reveal .5s ease-out both; }
-    .gateway-eyebrow { animation: reveal .55s .12s ease-out both; }
-    h1 { animation: reveal .65s .22s cubic-bezier(.22, 1, .36, 1) both; }
-    .gateway-lead { animation: reveal .65s .38s cubic-bezier(.22, 1, .36, 1) both; }
-    .academy-card { animation: card-enter .65s .5s cubic-bezier(.22, 1, .36, 1) both; }
-    .student-card { animation: card-enter .65s .62s cubic-bezier(.22, 1, .36, 1) both; }
-    .academy-art img, .academy-card, .card-action, .action-arrow { transition: transform .3s cubic-bezier(.22, 1, .36, 1), border-color .3s ease, box-shadow .3s ease, background-color .3s ease; }
-    @media (hover: hover) { .academy-card:hover { transform: translateY(-4px); border-color: #decafa; box-shadow: 0 18px 45px #100c2080; } .academy-card:hover .academy-art img { transform: scale(1.04); } .academy-card:hover .card-action { background: white; } .academy-card:hover .action-arrow { transform: translate(2px, -2px); } }
-    .academy-card:focus-visible { transform: translateY(-4px); border-color: #decafa; box-shadow: 0 18px 45px #100c2080; }
-    @keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes card-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes ambient-enter { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+    .intro::after { animation: studio-light 9s ease-in-out infinite alternate; }
+    .intro:has(.motion-control input:checked)::after { animation-play-state: paused; }
+
+    .motion-control {
+      position: absolute;
+      right: max(var(--edge), calc((100% - 76rem) / 2));
+      bottom: .4rem;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .motion-icon {
+      display: grid;
+      width: 1.9rem;
+      height: 1.9rem;
+      place-items: center;
+      border: 1px solid #e8def36b;
+      border-radius: 50%;
+      background: #211c32d9;
+      color: #f5eefc;
+    }
+
+    .motion-icon::before {
+      width: .5rem;
+      height: .6rem;
+      border-inline: 2px solid currentColor;
+      content: '';
+    }
+
+    .motion-control input:checked + .motion-icon::before {
+      width: 0;
+      height: 0;
+      margin-left: 2px;
+      border: solid transparent;
+      border-width: .32rem 0 .32rem .5rem;
+      border-left-color: currentColor;
+    }
+
+    .motion-control input:focus-visible + .motion-icon { outline: 2px solid currentColor; outline-offset: 3px; }
+    @media (max-width: 40rem) {
+      .intro-inner { padding-bottom: 3.25rem; }
+    }
+    @keyframes studio-light {
+      from { transform: translate(-5%, 4%) rotate(-5deg); opacity: .6; }
+      to { transform: translate(7%, -4%) rotate(5deg); opacity: 1; }
+    }
+    .intro-inner { animation: enter .55s ease-out backwards; }
+    .product-grid { animation: enter .45s .08s ease-out backwards; }
+    .preview, .action :global(svg) { transition: transform .25s ease-out; }
+    @media (hover: hover) {
+      .academy:hover .preview { transform: translateY(-4px) rotate(-5deg); }
+      .academy:hover .action :global(svg) { transform: translate(2px, -2px); }
+    }
+    @keyframes enter { from { opacity: .2; transform: translateY(.5rem); } }
   }
+
+  .academy:is(:hover, :focus-visible) .action { background: #433255; }
 </style>
