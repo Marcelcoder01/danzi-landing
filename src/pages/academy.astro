@@ -1,0 +1,228 @@
+---
+import AcademyPreview from '../components/academy-preview.astro';
+import Icon from '../components/icon.astro';
+import SectionNav from '../components/section-nav.astro';
+import SiteHeader from '../components/site-header.astro';
+import BaseLayout from '../layouts/base-layout.astro';
+import { APP_URL, CONTACT_EMAIL, DEMO_LABEL, DEMO_LINK, FEATURES, LEGAL_LINKS, NAV_LINKS, PROBLEMS, QUESTIONS, SETUP_STEPS } from '../site';
+---
+
+<BaseLayout>
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+  <SiteHeader />
+  <SectionNav />
+
+  <main id="contenido" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="content-width hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">Software de gestión para academias de baile</p>
+          <h1 id="hero-title">Menos gestión.<br /><span>Más baile.</span></h1>
+          <p class="hero-description">
+            Organiza tus alumnos, clases, asistencia y pagos desde un único lugar. Dedica menos tiempo a la gestión y más a enseñar y bailar.
+          </p>
+          <div class="hero-actions">
+            <a href={DEMO_LINK} class="button-primary">{DEMO_LABEL} <Icon name="external" class="size-4" /></a>
+            <a href="#funcionalidades" class="text-action">Descubrir Danzi <Icon name="chevron" class="size-4" /></a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img
+              class="hero-photo"
+              src="/assets/danzi-dance-1120.webp"
+              srcset="/assets/danzi-dance-640.webp 640w, /assets/danzi-dance-1120.webp 1120w"
+              sizes="(min-width: 1280px) 605px, (min-width: 900px) 49vw, (min-width: 720px) 680px, calc(100vw - 40px)"
+              alt="Una pareja practica un giro en un estudio de baile"
+              width="1120"
+              height="840"
+              fetchpriority="high"
+            />
+          </div>
+          <AcademyPreview compact />
+        </div>
+      </div>
+    </section>
+
+    <section id="dia-a-dia" class="problems section-space" aria-labelledby="problems-title" tabindex="-1">
+      <div class="content-width split-section" data-reveal>
+        <h2 id="problems-title" class="section-title">Tu academia no debería depender de mil herramientas.</h2>
+        <ul class="problem-list">
+          {PROBLEMS.map(({ icon, title, description }) => (
+            <li>
+              <span class="problem-icon" aria-hidden="true"><Icon name={icon} class="size-5" /></span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="funcionalidades" class="features section-space" aria-labelledby="features-title" tabindex="-1">
+      <div class="content-width">
+        <h2 id="features-title" class="section-title section-heading" data-reveal>Todo lo que necesitas para gestionar tu academia.</h2>
+        <ul class="feature-list" role="list" data-reveal>
+          {FEATURES.map(({ icon, title, description }) => (
+            <li>
+              <span class="feature-icon" data-reveal><Icon name={icon} class="size-6" /></span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="academy" class="product section-space" aria-labelledby="product-title" tabindex="-1">
+      <div class="content-width">
+        <div class="product-heading" data-reveal>
+          <div>
+            <p class="eyebrow">Danzi Academy</p>
+            <h2 id="product-title" class="section-title">Tu academia,<br /> de un vistazo.</h2>
+          </div>
+          <p>Consulta las próximas clases, la asistencia del mes y los ingresos registrados desde el panel principal.</p>
+        </div>
+        <AcademyPreview />
+      </div>
+    </section>
+
+    <section id="para-quien" class="audience section-space" aria-labelledby="audience-title" tabindex="-1">
+      <div class="content-width">
+        <h2 id="audience-title" class="section-title section-heading" data-reveal>Para quienes enseñan a bailar.</h2>
+        <div class="audience-grid">
+          <article class="audience-teacher" data-reveal>
+            <div class="audience-media audience-teacher-art" aria-hidden="true">
+              <span class="teacher-ring teacher-ring-outer"></span>
+              <span class="teacher-ring teacher-ring-inner"></span>
+              <span class="teacher-symbol"><Icon name="person" class="size-9" /></span>
+              <span class="teacher-chip teacher-chip-classes"><Icon name="calendar" class="size-4" /> Clases</span>
+              <span class="teacher-chip teacher-chip-students"><Icon name="people" class="size-4" /> Alumnos</span>
+            </div>
+            <div class="audience-content">
+              <h3>Profesores independientes</h3>
+              <p>Si das clases por tu cuenta, organiza tus grupos, alumnos y mensualidades en tu propio espacio.</p>
+            </div>
+          </article>
+          <article class="audience-academy" data-reveal>
+            <div class="audience-media audience-product" aria-hidden="true">
+              <div class="audience-screen">
+                <img src="/assets/danzi-academy-compact.webp" alt="" width="670" height="312" loading="lazy" decoding="async" />
+              </div>
+              <span class="audience-media-icon"><Icon name="studio" class="size-6" /></span>
+            </div>
+            <div class="audience-content">
+              <h3>Academias de baile</h3>
+              <p>Si diriges una escuela, reúne la gestión en un solo sitio y comparte el trabajo con tus administradores.</p>
+            </div>
+          </article>
+        </div>
+        <article class="students-teaser" data-reveal>
+          <div class="students-teaser-copy">
+            <div class="students-teaser-heading">
+              <h3>Danzi Students</h3>
+              <span>Próximamente</span>
+            </div>
+            <p>Para quienes aprenden y disfrutan del baile.</p>
+          </div>
+          <div class="students-orbit" aria-hidden="true"><span></span><span></span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="setup section-space" aria-labelledby="setup-title" tabindex="-1">
+      <div class="content-width">
+        <div class="setup-heading" data-reveal>
+          <div>
+            <p class="eyebrow">Empieza con lo esencial</p>
+            <h2 id="setup-title" class="section-title">Cómo funciona</h2>
+          </div>
+          <p>Prepara tu espacio, organiza tus clases y ten el día a día bajo control.</p>
+        </div>
+        <ol class="setup-list" role="list">
+          {SETUP_STEPS.map(({ icon, title, description }, index) => (
+            <li data-reveal>
+              <div class="setup-visual" aria-hidden="true">
+                <span class="setup-visual-index">0{index + 1}</span>
+                <span class="setup-orbit setup-orbit-outer"></span>
+                <span class="setup-orbit setup-orbit-inner"></span>
+                <span class="setup-icon"><Icon name={icon} class="size-9" /></span>
+                <span class="setup-art-label">{['Tu espacio', 'Tus grupos', 'Tu actividad'][index]}</span>
+              </div>
+              <div class="setup-content">
+                <span class="setup-step-label">Paso 0{index + 1} <span aria-hidden="true"></span> 03</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="preguntas" class="faq section-space" aria-labelledby="faq-title" tabindex="-1">
+      <div class="content-width split-section">
+        <div class="faq-intro" data-reveal>
+          <h2 id="faq-title" class="section-title">Preguntas frecuentes</h2>
+          <div class="faq-invite">
+            <span class="faq-invite-icon" aria-hidden="true"><Icon name="external" class="size-5" /></span>
+            <p>¿Quieres ver Danzi con tus clases?</p>
+            <a href={DEMO_LINK}>Solicitar una demo <Icon name="external" class="size-4" /></a>
+          </div>
+        </div>
+        <div class="faq-list" data-reveal>
+          {QUESTIONS.map(({ question, answer }) => (
+            <details>
+              <summary>{question} <Icon name="chevron" class="size-5 shrink-0" /></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="demo" aria-labelledby="demo-title" tabindex="-1">
+      <div class="content-width">
+        <div class="demo-panel" data-reveal>
+          <h2 id="demo-title" class="section-title">Dedica menos tiempo a gestionar y más tiempo a bailar.</h2>
+          <p>Descubre cómo Danzi puede ayudarte a organizar tu academia.</p>
+          <a href={DEMO_LINK} class="button-primary" aria-describedby="demo-help">{DEMO_LABEL} <Icon name="external" class="size-4" /></a>
+          <p id="demo-help" class="demo-help">Abre tu aplicación de correo.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="content-width footer-inner">
+      <a class="brand-link" href="/" aria-label="Danzi, volver al portal">
+        <img class="brand-logo" src="/assets/danzi-logo.png" alt="" width="480" height="186" loading="lazy" decoding="async" />
+      </a>
+      <nav aria-label="Navegación del pie">
+        {NAV_LINKS.map(({ href, label }) => <a href={href}>{label}</a>)}
+      </nav>
+      <div class="footer-contact">
+        {APP_URL && <a href={APP_URL}>Iniciar sesión</a>}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        {LEGAL_LINKS.map(({ url, label }) => url && <a href={url.href}>{label}</a>)}
+      </div>
+    </div>
+  </footer>
+</BaseLayout>
+
+<script>
+  import '../scripts/section-scroll';
+
+  if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (isIntersecting) {
+          target.classList.add('reveal-in');
+          observer.unobserve(target);
+        }
+      }
+    }, { rootMargin: '0px 0px 36px' });
+
+    document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+  }
+</script>

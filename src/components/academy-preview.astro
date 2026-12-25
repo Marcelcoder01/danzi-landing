@@ -6,10 +6,9 @@ interface Props {
 const { compact = false } = Astro.props;
 ---
 
-<figure class:list={['academy-preview', { compact }]}>
+<figure class:list={['academy-preview', { compact }]} data-reveal={compact ? undefined : ''}>
   <figcaption>
     <strong>{compact ? 'Panel de Academy' : 'Panel principal de Danzi Academy'}</strong>
-    <span>Datos ficticios</span>
   </figcaption>
   {compact ? (
     <img

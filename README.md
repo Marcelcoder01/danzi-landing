@@ -1,6 +1,8 @@
 # Danzi · Landing pública
 
-Landing estática en Astro y Tailwind CSS para academias y profesores de baile. El proyecto es autónomo y requiere Node.js 22.23.4 o posterior.
+Portal de Danzi y landing comercial de Academy en Astro y Tailwind CSS. El proyecto es autónomo y requiere Node.js 22.23.4 o posterior.
+
+La ruta `/` presenta el ecosistema y permite acceder a Academy. Danzi Student se muestra como próximo producto sin acceso público. La landing comercial vive en `/academy`.
 
 ## Desarrollo y compilación
 
@@ -13,6 +15,8 @@ npm run preview
 ```
 
 `npm run build` genera la web estática en `dist/`. `npm run preview` sirve esa compilación en local. `npm run check` ejecuta Astro Check, el único script de análisis estático del proyecto.
+
+El hosting debe servir `dist/index.html` en `/` y `dist/academy/index.html` en `/academy` y `/academy/`. Comprueba ambas rutas en el despliegue definitivo, incluida la recarga directa. La configuración de hosting se gestiona fuera de este repositorio.
 
 ## Configuración antes de publicar
 

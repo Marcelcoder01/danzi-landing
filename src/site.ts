@@ -20,10 +20,10 @@ export const LEGAL_LINKS = [
 ];
 
 export const PROBLEMS = [
-  { title: 'Alumnos en varias listas', description: 'Reúne las fichas y matrículas que hoy tienes repartidas entre hojas de cálculo, mensajes y papel.' },
-  { title: 'Cuotas por revisar', description: 'Registra los pagos que recibes y consulta qué mensualidades quedan pendientes en Caja.' },
-  { title: 'Horarios que cambian', description: 'Consulta los horarios de tus grupos y pasa lista en cada sesión desde el mismo lugar.' },
-];
+  { icon: 'people', title: 'Alumnos en varias listas', description: 'Reúne las fichas y matrículas que hoy tienes repartidas entre hojas de cálculo, mensajes y papel.' },
+  { icon: 'wallet', title: 'Cuotas por revisar', description: 'Registra los pagos que recibes y consulta qué mensualidades quedan pendientes en Caja.' },
+  { icon: 'calendar', title: 'Horarios que cambian', description: 'Consulta los horarios de tus grupos y pasa lista en cada sesión desde el mismo lugar.' },
+] as const;
 
 export const FEATURES = [
   { icon: 'people', title: 'Alumnos', description: 'Crea fichas, actualiza sus datos y encuentra las matrículas de cada alumno.' },
@@ -35,10 +35,10 @@ export const FEATURES = [
 ] as const;
 
 export const SETUP_STEPS = [
-  { title: 'Configura tu academia', description: 'Una vez tengas acceso, crea el espacio para tu escuela o tus clases.' },
-  { title: 'Añade alumnos y clases', description: 'Crea fichas, define tus horarios y matricula a tus alumnos en sus grupos.' },
-  { title: 'Gestiona el día a día', description: 'Pasa lista, registra pagos y revisa cómo va tu academia desde el panel.' },
-];
+  { icon: 'studio', title: 'Configura tu academia', description: 'Una vez tengas acceso, crea el espacio para tu escuela o tus clases.' },
+  { icon: 'people', title: 'Añade alumnos y clases', description: 'Crea fichas, define tus horarios y matricula a tus alumnos en sus grupos.' },
+  { icon: 'dashboard', title: 'Gestiona el día a día', description: 'Pasa lista, registra pagos y revisa cómo va tu academia desde el panel.' },
+] as const;
 
 export const QUESTIONS = [
   { question: '¿Danzi sirve para profesores independientes?', answer: 'Sí. Puedes crear un espacio para tus clases y gestionar tus grupos, alumnos, asistencia y cuotas aunque enseñes por tu cuenta.' },
