@@ -1,0 +1,89 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<figure class:list={['academy-preview', { compact }]}>
+  <figcaption>
+    <strong>{compact ? 'Panel de Academy' : 'Panel principal de Danzi Academy'}</strong>
+    <span>Datos ficticios</span>
+  </figcaption>
+  {compact ? (
+    <img
+      src="/assets/danzi-academy-compact.webp"
+      alt=""
+      width="670"
+      height="312"
+      decoding="async"
+    />
+  ) : (
+    <picture>
+      <source media="(width < 56.25rem)" srcset="/assets/danzi-academy-mobile.webp" width="670" height="750" />
+      <img
+        src="/assets/danzi-academy-dashboard.webp"
+        alt="Captura del panel de Academy con los indicadores de alumnos, ingresos, clases activas y asistencia, y la lista de próximas clases."
+        width="1280"
+        height="650"
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+  )}
+</figure>
+
+<style>
+  .academy-preview {
+    max-width: 68rem;
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid #dcd7eb;
+    border-radius: 0.9rem;
+    background: white;
+    color: var(--color-ink);
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid #e6e2ee;
+    font-size: 0.875rem;
+  }
+
+  figcaption span {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .compact {
+    position: absolute;
+    bottom: 0;
+    left: 0.45rem;
+    width: min(81%, 19rem);
+    box-shadow: 0 0.85rem 2rem #1a1a2e33;
+  }
+
+  .compact figcaption {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.79rem;
+  }
+
+  @media (min-width: 56.25rem) {
+    .compact {
+      left: -1.15rem;
+    }
+  }
+</style>

@@ -1,0 +1,159 @@
+---
+import AcademyPreview from '../components/academy-preview.astro';
+import Icon from '../components/icon.astro';
+import SiteHeader from '../components/site-header.astro';
+import BaseLayout from '../layouts/base-layout.astro';
+import { APP_URL, CONTACT_EMAIL, DEMO_LABEL, DEMO_LINK, FEATURES, LEGAL_LINKS, NAV_LINKS, PROBLEMS, QUESTIONS, SETUP_STEPS } from '../site';
+---
+
+<BaseLayout>
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+  <SiteHeader />
+
+  <main id="contenido" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="content-width hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">Software de gestión para academias de baile</p>
+          <h1 id="hero-title">Menos gestión.<br /><span>Más baile.</span></h1>
+          <p class="hero-description">
+            Organiza tus alumnos, clases, asistencia y pagos desde un único lugar. Dedica menos tiempo a la gestión y más a enseñar y bailar.
+          </p>
+          <div class="hero-actions">
+            <a href={DEMO_LINK} class="button-primary">{DEMO_LABEL} <Icon name="external" class="size-4" /></a>
+            <a href="#funcionalidades" class="text-action">Descubrir Danzi <Icon name="chevron" class="size-4" /></a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img
+            class="hero-photo"
+            src="/assets/danzi-dance-1120.webp"
+            srcset="/assets/danzi-dance-640.webp 640w, /assets/danzi-dance-1120.webp 1120w"
+            sizes="(min-width: 1280px) 605px, (min-width: 900px) 49vw, (min-width: 720px) 680px, calc(100vw - 40px)"
+            alt="Una pareja practica un giro en un estudio de baile"
+            width="1120"
+            height="840"
+            fetchpriority="high"
+          />
+          <AcademyPreview compact />
+        </div>
+      </div>
+    </section>
+
+    <section class="problems section-space" aria-labelledby="problems-title">
+      <div class="content-width split-section">
+        <h2 id="problems-title" class="section-title">Tu academia no debería depender de mil herramientas.</h2>
+        <dl class="problem-list">
+          {PROBLEMS.map(({ title, description }) => (
+            <div>
+              <dt>{title}</dt>
+              <dd>{description}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section id="funcionalidades" class="features section-space" aria-labelledby="features-title" tabindex="-1">
+      <div class="content-width">
+        <h2 id="features-title" class="section-title section-heading">Todo lo que necesitas para gestionar tu academia.</h2>
+        <ul class="feature-list" role="list">
+          {FEATURES.map(({ icon, title, description }) => (
+            <li>
+              <span class="feature-icon"><Icon name={icon} class="size-6" /></span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="product section-space" aria-labelledby="product-title">
+      <div class="content-width">
+        <div class="product-heading">
+          <div>
+            <p class="eyebrow">Danzi Academy</p>
+            <h2 id="product-title" class="section-title">Tu academia,<br /> de un vistazo.</h2>
+          </div>
+          <p>Consulta las próximas clases, la asistencia del mes y los ingresos registrados desde el panel principal.</p>
+        </div>
+        <AcademyPreview />
+      </div>
+    </section>
+
+    <section class="audience section-space" aria-labelledby="audience-title">
+      <div class="content-width">
+        <h2 id="audience-title" class="section-title section-heading">Para quienes enseñan a bailar.</h2>
+        <div class="audience-grid">
+          <article>
+            <Icon name="person" class="size-7" />
+            <h3>Profesores independientes</h3>
+            <p>Si das clases por tu cuenta, organiza tus grupos, alumnos y mensualidades en tu propio espacio.</p>
+          </article>
+          <article>
+            <Icon name="studio" class="size-7" />
+            <h3>Academias de baile</h3>
+            <p>Si diriges una escuela, reúne la gestión en un solo sitio y comparte el trabajo con tus administradores.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="setup section-space" aria-labelledby="setup-title" tabindex="-1">
+      <div class="content-width">
+        <h2 id="setup-title" class="section-title">Cómo funciona</h2>
+        <ol class="setup-list" role="list">
+          {SETUP_STEPS.map(({ title, description }, index) => (
+            <li>
+              <span aria-hidden="true">{index + 1}</span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="preguntas" class="faq section-space" aria-labelledby="faq-title" tabindex="-1">
+      <div class="content-width split-section">
+        <h2 id="faq-title" class="section-title">Preguntas frecuentes</h2>
+        <div class="faq-list">
+          {QUESTIONS.map(({ question, answer }) => (
+            <details>
+              <summary>{question} <Icon name="chevron" class="size-5 shrink-0" /></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="demo" aria-labelledby="demo-title">
+      <div class="content-width">
+        <div class="demo-panel">
+          <h2 id="demo-title" class="section-title">Dedica menos tiempo a gestionar y más tiempo a bailar.</h2>
+          <p>Descubre cómo Danzi puede ayudarte a organizar tu academia.</p>
+          <a href={DEMO_LINK} class="button-primary" aria-describedby="demo-help">{DEMO_LABEL} <Icon name="external" class="size-4" /></a>
+          <p id="demo-help" class="demo-help">Abre tu aplicación de correo.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="content-width footer-inner">
+      <a class="brand-link" href="/" aria-label="Danzi, inicio">
+        <img class="brand-logo" src="/assets/danzi-logo.png" alt="" width="480" height="186" loading="lazy" decoding="async" />
+      </a>
+      <nav aria-label="Navegación del pie">
+        {NAV_LINKS.map(({ href, label }) => <a href={href}>{label}</a>)}
+      </nav>
+      <div class="footer-contact">
+        {APP_URL && <a href={APP_URL}>Iniciar sesión</a>}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        {LEGAL_LINKS.map(({ url, label }) => url && <a href={url.href}>{label}</a>)}
+      </div>
+    </div>
+  </footer>
+</BaseLayout>

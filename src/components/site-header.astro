@@ -1,0 +1,57 @@
+---
+import Icon from './icon.astro';
+import { APP_URL, DEMO_LABEL, DEMO_LINK, NAV_LINKS } from '../site';
+---
+
+<header class="site-header">
+  <div class="content-width header-inner">
+    <a class="brand-link" href="/" aria-label="Danzi, inicio">
+      <img class="brand-logo" src="/assets/danzi-logo.png" alt="" width="480" height="186" />
+    </a>
+    <nav class="desktop-nav" aria-label="Navegación principal">
+      {NAV_LINKS.map(({ href, label }) => <a href={href}>{label}</a>)}
+    </nav>
+    <div class="header-actions">
+      {APP_URL && <a class="header-login" href={APP_URL}>Iniciar sesión</a>}
+      <a class="button-primary header-cta" href={DEMO_LINK}>{DEMO_LABEL} <Icon name="external" class="size-4" /></a>
+      <details class="mobile-menu" id="mobile-menu">
+        <summary aria-label="Menú principal">
+          <Icon name="menu" class="menu-open-icon size-5" />
+          <Icon name="close" class="menu-close-icon size-5" />
+        </summary>
+        <nav aria-label="Navegación principal">
+          {NAV_LINKS.map(({ href, label }) => <a href={href}>{label}</a>)}
+          {APP_URL && <a href={APP_URL}>Iniciar sesión</a>}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('#mobile-menu');
+  const summary = menu?.querySelector('summary');
+
+  if (menu && summary) {
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        summary.focus();
+      }
+    });
+
+    menu.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        menu.open = false;
+        const target = document.getElementById(link.hash.slice(1));
+        target?.focus({ preventScroll: true });
+      });
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (event.target instanceof Node && !menu.contains(event.target) && menu.open) {
+        menu.open = false;
+      }
+    });
+  }
+</script>
