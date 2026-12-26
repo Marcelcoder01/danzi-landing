@@ -28,10 +28,6 @@ const sections = [
     inset-inline-end: max(0.25rem, env(safe-area-inset-right, 0px));
     display: grid;
     padding: 0.2rem 1px;
-    border: 1px solid var(--color-line);
-    border-radius: 999px;
-    background: var(--color-paper);
-    box-shadow: 0 4px 16px #1a1a2e14;
     translate: 0 -50%;
   }
 
@@ -51,14 +47,13 @@ const sections = [
   .section-dot {
     width: 6px;
     height: 6px;
-    border-radius: 50%;
+    border-radius: 999px;
     background: #82799d;
   }
 
   a[aria-current] .section-dot {
-    background: var(--color-accent);
-    box-shadow: 0 0 0 2px var(--color-lavender);
-    scale: 1.5;
+    height: 14px;
+    background: #8572b8;
   }
 
   .section-label {
@@ -102,7 +97,7 @@ const sections = [
 
   @media (prefers-reduced-motion: no-preference) {
     .section-dot {
-      transition: scale 180ms ease, background-color 180ms ease;
+      transition: height 180ms ease, background-color 180ms ease;
     }
 
     .section-label {
