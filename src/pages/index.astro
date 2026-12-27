@@ -17,7 +17,12 @@ const legalLinks = LEGAL_LINKS.flatMap(({ url, label }) => url ? [{ href: url.hr
       <a class="wordmark" href="/" aria-label="Danzi, inicio">
         <img src="/assets/danzi-logo.png" alt="" width="480" height="186" />
       </a>
-      <a class="explore" href="#productos">Explorar productos <span aria-hidden="true">↓</span></a>
+      <nav class="masthead-nav" aria-label="Navegación principal">
+        <a class="explore" href="#productos">Explorar productos <span aria-hidden="true">↓</span></a>
+        <a class="portal-link" href="https://portal.danzi-app.com">
+          Acceso al portal <Icon name="external" class="size-4 shrink-0" />
+        </a>
+      </nav>
     </header>
 
     <main>
@@ -112,16 +117,40 @@ const legalLinks = LEGAL_LINKS.flatMap(({ url, label }) => url ? [{ href: url.hr
     border-bottom: 1px solid var(--rule);
   }
 
-  .wordmark, .explore, .gateway-footer a {
+  .wordmark, .masthead-nav a, .gateway-footer a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
   }
 
+  .wordmark { flex-shrink: 0; }
   .wordmark img { width: clamp(6rem, 9.5vw, 7.3rem); height: auto; }
-  .explore { gap: .75rem; color: #eee8f8; font-size: .82rem; font-weight: 600; }
+  .masthead-nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: clamp(.65rem, 2.5vw, 1.5rem);
+    font-size: .82rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .explore { gap: .75rem; color: #eee8f8; }
   .explore span { color: #c9b0f2; font-size: 1.15rem; }
   .explore:hover, .gateway-footer a:hover { text-decoration: underline; text-underline-offset: .3em; }
+
+  .portal-link {
+    justify-content: center;
+    gap: .4rem;
+    border-radius: 2rem;
+    padding: .5rem 1rem;
+    background: #e0d1fa;
+    color: #291e3c;
+    font-weight: 750;
+    text-align: center;
+  }
+
+  .portal-link:hover { background: #f2e7ff; }
+  .portal-link:focus-visible { outline-color: #e0d1fa; }
 
   .intro {
     position: relative;
@@ -328,7 +357,9 @@ const legalLinks = LEGAL_LINKS.flatMap(({ url, label }) => url ? [{ href: url.hr
   }
 
   @media (max-width: 40rem) {
-    .masthead { min-height: 3.9rem; }
+    .masthead { gap: .75rem; min-height: 3.9rem; }
+    .explore { gap: .35rem; }
+    .portal-link { padding-inline: .65rem; }
     .portrait { width: 100%; height: clamp(15rem, 58vw, 20rem); mask-image: linear-gradient(0deg, transparent, black 44%); }
     .portrait img { object-position: center 18%; }
     .portrait::after { background: linear-gradient(90deg, #1a1a2ee8, #1a1a2e9c 35%, transparent 75%); }
@@ -345,6 +376,10 @@ const legalLinks = LEGAL_LINKS.flatMap(({ url, label }) => url ? [{ href: url.hr
   @media (max-width: 30rem) {
     .preview { display: none; }
     .academy .product-copy { width: 100%; }
+  }
+
+  @media (max-width: 24rem) {
+    .wordmark img { width: 5rem; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
